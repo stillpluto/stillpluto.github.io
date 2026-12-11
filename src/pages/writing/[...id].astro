@@ -15,12 +15,12 @@ const { Content } = await render(entry);
 
 <Page {title} {lang} {description} {draft}>
   <article>
-    <a class="back" href="/#writing">← Writing</a>
-    <h1>{title}</h1>
     <div class="meta">
+      <a class="back" href="/#writing">← Writing</a>
       <time datetime={date}>{date}</time>
       {draft && <small class="draft">{lang === 'en' ? 'Local draft' : '本地草稿'}</small>}
     </div>
+    <h1>{title}</h1>
     <div class="prose"><Content /></div>
   </article>
 </Page>
