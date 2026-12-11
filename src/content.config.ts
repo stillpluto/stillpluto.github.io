@@ -5,7 +5,11 @@ import { z } from 'astro/zod';
 const writing = defineCollection({
   loader: glob({
     base: './src/content/writing',
-    pattern: import.meta.env.DEV ? '**/*.{md,mdx}' : ['**/*.{md,mdx}', '!_preview/**'],
+    pattern: [
+      '**/*.{md,mdx}',
+      '!_templates/**',
+      ...(import.meta.env.DEV ? [] : ['!_preview/**']),
+    ],
   }),
   schema: z.object({
     title: z.string().trim().min(1),
