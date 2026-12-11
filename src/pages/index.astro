@@ -1,0 +1,50 @@
+---
+import Page from '../layouts/Page.astro';
+import { getPosts } from '../writing';
+
+const posts = await getPosts({ includeDrafts: true });
+---
+
+<Page>
+  <div class="intro" lang="en">
+    <div>
+      <h1>Pluto<span>.</span></h1>
+      <p>I build things to understand how they work.</p>
+    </div>
+    <img src="/pluto.webp" width="900" height="600" alt="" />
+  </div>
+
+  <section id="writing">
+    <h2 lang="en">Writing</h2>
+    {posts.length === 0 && <p class="empty">还没有发布文章。</p>}
+    <ul>
+      {posts.map(({ entry, href, date, draft }) => (
+        <li>
+          <a class="post" href={href}>
+            <span class="title">
+              <span lang={entry.data.lang}>{entry.data.title}</span>
+              {draft && <small class="draft">本地草稿</small>}
+            </span>
+            <time datetime={date}>{date}</time>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2 lang="en">Projects</h2>
+    <a class="project" href="https://github.com/stillpluto/swarx">
+      <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+        <path d="m3 26 17 9 17-9-17-9Z"/>
+        <path d="m3 20 17 9 17-9-17-9Z" fill="var(--paper)"/>
+        <path d="m3 14 17 9 17-9-17-9Z" fill="var(--paper)"/>
+        <path d="m13 14 7 3.7 7-3.7-7-3.7Z" stroke="none" fill="var(--accent)"/>
+      </svg>
+      <div>
+        <strong>swarx <span aria-hidden="true">↗</span></strong>
+        <p>本地跨厂商编码智能体协作运行时</p>
+      </div>
+    </a>
+  </section>
+</Page>

@@ -1,0 +1,26 @@
+---
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { getPosts } from '../../writing';
+
+export async function getStaticPaths() {
+  const posts = await getPosts({ includeDrafts: true });
+  return posts.map((post) => ({ params: { id: post.entry.id }, props: post }));
+}
+
+const { entry, draft, date } = Astro.props;
+const { title, lang, description } = entry.data;
+const { Content } = await render(entry);
+---
+
+<Page {title} {lang} {description} {draft}>
+  <article>
+    <a class="back" href="/#writing">← Writing</a>
+    <h1>{title}</h1>
+    <div class="meta">
+      <time datetime={date}>{date}</time>
+      {draft && <small class="draft">{lang === 'en' ? 'Local draft' : '本地草稿'}</small>}
+    </div>
+    <div class="prose"><Content /></div>
+  </article>
+</Page>
