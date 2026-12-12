@@ -1,0 +1,9 @@
+{
+  "id": "stillpluto-preview",
+  "name": "Pluto",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "启动或复用本地 Astro 服务，在浏览器预览博客和草稿。",
+  "author": "Pluto",
+  "isDesktopOnly": true
+}

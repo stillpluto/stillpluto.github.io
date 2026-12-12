@@ -1,6 +1,14 @@
 # Pluto
 
-在项目根目录运行 `npm run dev`，打开终端显示的本地网址。首次在新环境使用时，先用 Node.js 24 运行 `npm ci`。
+首次在新环境使用时，在项目根目录用 Node.js 24 运行 `npm ci`。
+
+## 本地写作预览
+
+在 macOS 上安装 `just`（`brew install just`）后，在项目目录运行 `just` 或 `just preview`。它会启动或复用本项目的 Astro 开发服务，在默认浏览器打开含草稿的首页。运行 `just stop` 停止服务。也可直接用 `npm run dev`，打开终端显示的网址。
+
+在 Obsidian 的 `writing` 仓库按 **⌘P**，选择 **Pluto: 启动博客预览**，即可运行同一个 `just preview` 命令。
+
+首次配置或换设备时，运行 `just install-obsidian`，再到该仓库的「设置 → 第三方插件」中退出受限模式、启用本地插件 Pluto。在「设置 → 命令面板 → 置顶命令」里添加「启动博客预览」。更新插件后再次运行安装命令，并在 Obsidian 里重新启用插件。
 
 ## 写一篇文章
 
