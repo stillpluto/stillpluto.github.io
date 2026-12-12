@@ -3,6 +3,7 @@ import Page from '../layouts/Page.astro';
 import { getPosts } from '../writing';
 
 const posts = await getPosts({ includeDrafts: true });
+const showProjects = false;
 ---
 
 <Page>
@@ -32,15 +33,17 @@ const posts = await getPosts({ includeDrafts: true });
     )}
   </section>
 
-  <section id="projects">
-    <h2 lang="en">Projects</h2>
-    <a class="project" href="https://github.com/stillpluto/swarx">
-      <svg width="30" height="30" viewBox="0 0 34 32" fill="currentColor" aria-hidden="true">
-        <path d="M0 21 10 4h6L6 21Zm7 7L21 4h6L13 28Zm11 0 10-17h6L24 28Z"/>
-      </svg>
-      <strong>swarx</strong>
-      <p>本地跨厂商编码智能体协作运行时</p>
-      <span aria-hidden="true">↗</span>
-    </a>
-  </section>
+  {showProjects && (
+    <section id="projects">
+      <h2 lang="en">Projects</h2>
+      <a class="project" href="https://github.com/stillpluto/swarx">
+        <svg width="30" height="30" viewBox="0 0 34 32" fill="currentColor" aria-hidden="true">
+          <path d="M0 21 10 4h6L6 21Zm7 7L21 4h6L13 28Zm11 0 10-17h6L24 28Z"/>
+        </svg>
+        <strong>swarx</strong>
+        <p>本地跨厂商编码智能体协作运行时</p>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+  )}
 </Page>
